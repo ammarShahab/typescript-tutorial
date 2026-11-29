@@ -76,15 +76,16 @@ const Prefixed: AddPrefix<Color> = "Prefix-Green";
 const Prefixed_2: AddPrefix<Color> = "Prefix-Red";
 // const Prefixed_3: AddPrefix<Color> = 404; //Type '404' is not assignable to type '"Prefix-Red" | "Prefix-Green"'.
 
-// Example_2: Extracting string
+// Example_1.c: Extracting string (same as Example_1.b but in different angle)
 
 type ExtractString<T> = T extends string ? T : never;
 
 type StringOnly = ExtractString<string | number | "123" | boolean>;
 
 let extractString_1: StringOnly = "Adbab"; //Allowed
-// let extractString_2: StringOnly = {}; //Type '{}' is not assignable to type 'string'.
+// let extractString_2: StringOnly = true; //Type 'number' is not assignable to type 'string'.
 // let extractString_3: StringOnly = 123; //Type 'number' is not assignable to type 'string'.
+// let extractString_4: StringOnly = {}; //Type '{}' is not assignable to type 'string'.
 
 // ? 14.c Conditional type with infer
 // Think as infer "pattern matches with captured group". TypeScript tells that if match the types of a certain shape capture the piece of that shape and give it a name. In a One-Sentence Version, infer lets you say to TypeScript: "If this type looks like Array<something>, call that something X so I can use it."
