@@ -87,6 +87,81 @@ let extractString_1: StringOnly = "Adbab"; //Allowed
 // let extractString_3: StringOnly = 123; //Type 'number' is not assignable to type 'string'.
 // let extractString_4: StringOnly = {}; //Type '{}' is not assignable to type 'string'.
 
+// ? Alternate way of upper example using Built in conditional types
+// Extract<T, U> - Extracts types from T that are assignable to U
+type ExtractStringFromMultiData = Extract<string | number | boolean, string>;
+
+const OnlyString: ExtractStringFromMultiData = "Naziha";
+// const OnlyString_1: ExtractStringFromMultiData = 123;//Type 'number' is not assignable to type 'string'.
+
+// ? Others built in conditional types
+
+// Exclude<T, U> - Excludes types from T that are assignable to U
+type RemoveStringFromMultiData = Exclude<string | number | boolean, string>;
+const NoString: RemoveStringFromMultiData = 123;
+const NoString_1: RemoveStringFromMultiData = true;
+// const NoString_2: RemoveStringFromMultiData = "Rashid Khan";//Type '"Rashid Khan"' is not assignable to type 'RemoveStringFromMultiData'.
+
+// NonNullable - Remove null and undefined type
+type NotNull = NonNullable<string | null | undefined>;
+const RemoveNulls: NotNull = "Akhand";
+// const RemoveNulls_1: NotNull = undefined;
+// const RemoveNulls_2: NotNull = null;
+
+// Parameters - Extract the type of a function parameter
+type Params = Parameters<(a: string, b: number) => void>;
+
+type Param1 = Params[0]; // string
+type Param2 = Params[1]; // number
+
+// ReturnType - Extract the return type of a function parameter
+type Return = ReturnType<() => string>;
+
+// Example_1.d.i
+function SayName(params: string): Return {
+  return params;
+}
+
+console.log("Example of ReturnType: ", SayName("Akib Javed"));
+// console.log("Example of ReturnType: ", SayName(9));//Argument of type 'number' is not assignable to parameter of type 'string'.
+
+// Example_1.d.ii
+
+// Define the input shape
+type ProfileInput = {
+  username: string;
+  score: number;
+};
+
+// Accepting a single object argument using destructuring. here destructuring is the main logic. Without destructuring it will show error. Using destructuring always send one parameter from the function using ReturnType.
+function buildProfile({ username, score }: ProfileInput) {
+  return {
+    username,
+    score,
+    tier: score >= 100 ? "pro" : "beginner",
+  };
+}
+
+// Infer the full Profile type (includes username, score, and tier)
+type Profile = ReturnType<typeof buildProfile>;
+
+// Create an input object and pass it directly
+const profileInput_1: ProfileInput = {
+  username: "Salim Shakur",
+  score: 155,
+};
+
+const Profile_1: Profile = buildProfile(profileInput_1);
+
+// Or pass an inline object directly:
+const Profile_2: Profile = buildProfile({
+  username: "Ziaul Hasan",
+  score: 85,
+});
+
+console.log(Profile_1); // { username: "Salim Shakur", score: 155, tier: "pro" }
+console.log(Profile_2); // { username: "Ziaul Hasan", score: 85, tier: "beginner" }
+
 // ? 14.c Conditional type with infer
 // Think as infer "pattern matches with captured group". TypeScript tells that if match the types of a certain shape capture the piece of that shape and give it a name. In a One-Sentence Version, infer lets you say to TypeScript: "If this type looks like Array<something>, call that something X so I can use it."
 
