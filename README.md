@@ -4,11 +4,11 @@ A personal TypeScript learning repository containing standalone lesson scripts a
 
 ## Overview
 
-There is no single application entrypoint. Each script in `src/` (`app1.ts` through `app9.ts`, `practice.ts`, `exercise.ts`, `practiceExpress.ts`, etc.) is an independent lesson or practice module.
+There is no single application entrypoint. Each script in `src/` (`app1.ts` through `app10.ts`, `practice.ts`, `exercise.ts`, `practiceExpress.ts`, etc.) is an independent lesson or practice module.
 
 ## Lesson Sequence
 
-The numbered lessons run sequentially from `app1.ts` through `app9.ts`. Subsections are listed as nested bullets using `N.letter.` format:
+The numbered lessons run sequentially from `app1.ts` through `app10.ts`. Subsections are listed as nested bullets using `N.letter.` format:
 
 1. Primitives — `src/app1.ts`
    - `1.a.` string
@@ -51,13 +51,16 @@ The numbered lessons run sequentially from `app1.ts` through `app9.ts`. Subsecti
     - `14.b.` Conditional type with Unions
     - `14.c.` Conditional type with infer
     - `14.d.` Constraints conditional type
-15. TypeScript OOP — `src/app7.ts`
-    - `15.a.` Constructor
-    - `15.b.` Modifier (public, private, protected)
-    - `15.c.` Private vs Protected Modifier Example
-    - `15.d.` Inheritance
-16. Getter and Setter — `src/app8.ts`
-17. Implement keyword — `src/app9.ts`
+15. Mapped Types — `src/app7.ts`
+    - `15.a.` Built in Mapped Types
+    - `15.b.` Custom Mapped types
+16. TypeScript OOP — `src/app8.ts`
+    - `16.a.` Constructor
+    - `16.b.` Modifier (public, private, protected)
+    - `16.c.` Private vs Protected Modifier Example
+    - `16.d.` Inheritance
+17. Getter and Setter — `src/app9.ts`
+18. Implement keyword — `src/app10.ts`
 
 Practice/exercise modules (`exercise.ts`, `calculator_exercise.ts`, `practice.ts`, `practiceExpress.ts`, `apiResponse.ts`, `user_profile.ts`) carry no sequence numbers and are referenced from within the numbered lessons.
 
@@ -65,7 +68,7 @@ Practice/exercise modules (`exercise.ts`, `calculator_exercise.ts`, `practice.ts
 
 - **Run a lesson directly:**
   ```bash
-  npx ts-node src/app9.ts
+  npx ts-node src/app10.ts
   ```
 - **Build all files (outputs to `dist/`):**
   ```bash
@@ -73,7 +76,7 @@ Practice/exercise modules (`exercise.ts`, `calculator_exercise.ts`, `practice.ts
   ```
 - **Run a specific compiled file:**
   ```bash
-  node dist/app9.js
+  node dist/app10.js
   ```
 - **Continuous watch mode (auto-compile on change):**
   ```bash

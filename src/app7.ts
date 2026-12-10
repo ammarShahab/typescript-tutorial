@@ -1,190 +1,141 @@
-//! 15. typescript OOP
+//! 15. Mapped Types
+// Mapped is creating a new type by transforming the properties of the existing type
 
-// Basic concept of OOP
+// Basic Example
 
-//! 15.a. Constructor
-class Person {
+// Make the type optional
+type User = {
   name: string;
   age: number;
-  constructor(name: string, age: number) {
-    this.name = name;
-    this.age = age;
-  }
+  email: string;
+};
 
-  greet() {
-    console.log(
-      `Hello ${this.name}, I think your age is ${this.age} years old.`,
-    );
-  }
+type UserType = {
+  [P in keyof User]?: User[P];
+};
+
+const user1: UserType = {
+  name: "Adil",
+  // age: 55,
+  // email: "example@gamil.com",
+};
+
+// Make the type readonly
+
+type ReadonlyUser = {
+  readonly [P in keyof User]: User[P];
+};
+
+const user2: ReadonlyUser = {
+  name: "Adnan",
+  age: 55,
+  email: "example@gamil.com",
+};
+
+// user2.name = "Fahim"; //Cannot assign to 'name' because it is a read-only property.
+
+// ? 15.a Built in Mapped Types
+
+interface Person {
+  id: number;
+  name: string;
+  email: string;
+  isAdmin: boolean;
+}
+// i. Pick
+type Personnel = Pick<Person, "name" | "email">;
+
+const person2: Personnel = {
+  name: "Tanim",
+  email: "person2@example.com",
+  // isAdmin: 55, //Object literal may only specify known properties, and 'isAdmin' does not exist in type 'Personnel'.
+};
+
+// ii. Omit
+type OmitPerson = Omit<Person, "email">;
+
+const person4: OmitPerson = {
+  id: 56333,
+  name: "Amit",
+  isAdmin: false,
+  // email: "amit@example.com", //Object literal may only specify known properties, and 'email' does not exist in type 'OmitPerson'.
+};
+
+// iii. Partial
+type PartialPerson = Partial<Person>;
+
+const person3: PartialPerson = { name: "Wahid", email: "person3@gmail.com" };
+
+// iv. Readonly
+type ReadonlyPerson = Readonly<Person>;
+
+const person5: ReadonlyPerson = {
+  id: 54566,
+  name: "Ajit",
+  email: "ajit@example.com",
+  isAdmin: true,
+};
+
+// person5.name = "Josh";//Cannot assign to 'name' because it is a read-only property.
+
+// v. Required
+type RequiredPerson = Required<Person>;
+
+const person6: RequiredPerson = {
+  id: 545566,
+  name: "Hatim",
+  email: "hatim@example.com",
+  isAdmin: false,
+};
+
+// ? 15.b Custom Mapped types
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
 }
 
-const person1 = new Person("Adil", 26); //When a class is called with the new keyword, the resulting object is referred to as an instance of that class. Which is also called creating constructor.
-person1.greet();
-console.log(person1.name); //to access the property of the object
+// convert to custom types (string)
+type Stringify<T> = {
+  [P in keyof T]: string;
+};
 
-//! 15.b. Modifier (public, private, protected)
-// In class there are 3 types of modifiers
-/* *
- *i. public: accessible from anywhere
- *ii. private: accessible only within the class
- *iii. protected: accessible within the class and its subclasses
- */
+const product1: Stringify<Product> = {
+  id: "987455",
+  name: "Dove",
+  price: "555",
+};
 
-//Example of public, private and protected modifiers
+// Modifying Property Modifiers
 
-class BankAccount {
-  public accountHolderName: string;
-  private balance: number;
-  protected accountType: string;
-
-  constructor(name: string, amount: number) {
-    this.accountHolderName = name;
-    this.balance = amount;
-    this.accountType = "Saving";
-  }
-
-  showBalance() {
-    console.log(
-      `${this.accountHolderName} account balance is ${this.balance}tk. His account type is ${this.accountType}.`,
-    );
-  }
+// modifying readonly
+interface ApiData {
+  readonly apiKey: string;
+  readonly apiUrl: string;
+  timeout?: number;
 }
 
-const user1 = new BankAccount("Arham", 1000);
-console.log("Account Holder Name", user1.accountHolderName); //can access public property from outside the class
-user1.showBalance(); //can access public property from outside the class
+type RemoveReadonly<T> = {
+  -readonly [P in keyof T]: T[P];
+};
 
-// but u cannot access the private and protected property from outside the class
-// console.log(user1.balance); //due to private
-// console.log(user1.accountType); //due to protected
+const product2: RemoveReadonly<ApiData> = {
+  apiKey: "sk-sadfasf45",
+  apiUrl: "chat-url/v1",
+  timeout: 9,
+};
 
-// Example of protected modifiers (accessible within the class and its subclasses)
-class SavingAccount extends BankAccount {
-  showAccountType() {
-    console.log(
-      `${this.accountHolderName}'s account type is ${this.accountType}.`,
-      // but if u want to access the balance property from outside the class according to following example, it will show error because balance is a private property which cannot be accessed from subclasses, only accessible within the class.
-      // `${this.accountHolderName}'s account type is ${this.accountType}. Balance is ${this.balance}tk.`
-    );
-  }
-}
+//as the readonly removed now you can change the the readonly data
+product2.apiKey = "sk-sadfasdsadfas87r5845";
 
-const user2 = new SavingAccount("Afnan", 1000);
-user2.showAccountType();
+// Modifying optional
+type RemoveOptional<T> = {
+  [P in keyof T]-?: T[P];
+};
 
-//! 15.c. Private vs Protected Modifier Example
-// Private: NOT accessible in subclasses (only within the class itself)
-// Protected: Accessible in subclasses
-
-class Vehicle {
-  private engineNumber: string; // private - only accessible within Vehicle class
-  protected brand: string; // protected - accessible in Vehicle and its subclasses
-
-  constructor(engineNumber: string, brand: string) {
-    this.engineNumber = engineNumber;
-    this.brand = brand;
-  }
-
-  showEngineNumber() {
-    console.log(`Engine Number: ${this.engineNumber}`);
-  }
-}
-
-class Car extends Vehicle {
-  private model: string;
-
-  constructor(engineNumber: string, brand: string, model: string) {
-    super(engineNumber, brand);
-    this.model = model;
-  }
-
-  showCarDetails() {
-    // console.log(`Engine: ${this.engineNumber}`); // ✗ ERROR: Cannot access private property from parent class in the subclass
-    console.log(`Model: ${this.model}`); // ✓ Can access private property within the same class
-    console.log(`Brand: ${this.brand}`); // ✓ Can access protected property brand from parent class in the subclass
-  }
-}
-
-const myCar = new Car("ENG123456", "Toyota", "Camry");
-myCar.showEngineNumber(); // ✓ Can call public method
-myCar.showCarDetails(); // ✓ Can call public method
-// console.log(myCar.engineNumber); // ✗ ERROR: Cannot access private property from outside the class
-// console.log(myCar.brand); // ✗ ERROR: Cannot access protected property from outside the class
-
-// But the best industry standard practice is using type modifiers
-class Employee {
-  constructor(
-    public name: string,
-    public age: number,
-    private _id: string,
-  ) {}
-  showId() {
-    console.log("Hasan ID is: ", this._id);
-  }
-}
-
-const hasan = new Employee("Hasan", 35, "59004");
-console.log("type modifiers best practices", hasan);
-hasan.showId(); //access the private property from the class
-
-//! 15.d. Inheritance
-// Inheritance is a mechanism in which a new class is created from an existing class. The new class is called a subclass and the existing class is called a superclass.
-
-class Animal {
-  constructor(private name: string) {
-    // this.name = name;
-  }
-  move() {
-    return `${this.name} is moving`;
-  }
-}
-
-class Dog extends Animal {
-  bark() {
-    return "Woof Woof . . . ";
-  }
-}
-
-const mydog = new Dog("Tommy");
-console.log(`${mydog.move()} and barking ${mydog.bark()}`);
-
-// when the property is not required for all subclasses use optional (?) at the end line
-class Creature {
-  constructor(
-    public name: string,
-    protected price: number,
-    private type?: string, //this optional sign should be at the end nor it will show error
-  ) {}
-
-  showCreatureInfo() {
-    console.log(
-      `${this.name} is a ${this.type} breed. It's price is ${this.price}$.`,
-    );
-  }
-}
-
-const tommy = new Creature("Tommy", 500, "labrador");
-tommy.showCreatureInfo();
-
-// console.log(tommy.breed);
-// console.log(tommy.price);
-
-class Cat extends Creature {
-  constructor(
-    name: string,
-    price: number,
-    private category: string,
-  ) {
-    super(name, price);
-  }
-  showCatInfo() {
-    console.log(
-      `${this.name} is a ${this.category} which costs ${this.price}$`,
-    );
-  }
-}
-
-const kitty = new Cat("Kitty", 250, "Cat");
-kitty.showCatInfo();
-console.log(kitty.name);
-console.log(tommy.name);
+//commented as the timeout is missing it shows error "Property 'timeout' is missing in type '{ apiKey: string; apiUrl: string; }' but required in type 'RemoveOptional<ApiData>'.app7.ts(116, 3): 'timeout' is declared here."
+/* const product3: RemoveOptional<ApiData> = {
+  apiKey: "sk-asdf",
+  apiUrl: "chat-gpt/v2",
+}; */

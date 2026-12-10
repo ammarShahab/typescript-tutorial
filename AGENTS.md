@@ -2,12 +2,12 @@
 
 ## What this repo is
 
-Personal TypeScript learning repo (no app framework, no automated test suite). Each file in `src/` is a **standalone lesson script** (`app1.ts`–`app9.ts`, `practice.ts`, `exercise.ts`, `practiceExpress.ts`, etc.) meant to be run individually. There is no single entrypoint.
+Personal TypeScript learning repo (no app framework, no automated test suite). Each file in `src/` is a **standalone lesson script** (`app1.ts`–`app10.ts`, `practice.ts`, `exercise.ts`, `practiceExpress.ts`, etc.) meant to be run individually. There is no single entrypoint.
 
 ## Commands
 
-- Run any lesson script directly (using ts-node): `npx ts-node src/app9.ts`
-- Run a specific compiled file from `dist/` after building: `node dist/app9.js`
+- Run any lesson script directly (using ts-node): `npx ts-node src/app10.ts`
+- Run a specific compiled file from `dist/` after building: `node dist/app10.js`
 - Dev server (Express API on port 3000): `npm run dev` (runs `src/practiceExpress.ts` via nodemon + ts-node)
 - Build all files: `npm run build` (`tsc` → outputs to `dist/`)
 - Watch mode / compile continuously: `npx tsc --w`
