@@ -87,14 +87,14 @@ let extractString_1: StringOnly = "Adbab"; //Allowed
 // let extractString_3: StringOnly = 123; //Type 'number' is not assignable to type 'string'.
 // let extractString_4: StringOnly = {}; //Type '{}' is not assignable to type 'string'.
 
-// ? Alternate way of upper example using Built in conditional types
+// ? Alternate way of upper example using Built in conditional types (Using Utility types)
 // Extract<T, U> - Extracts types from T that are assignable to U
 type ExtractStringFromMultiData = Extract<string | number | boolean, string>;
 
 const OnlyString: ExtractStringFromMultiData = "Naziha";
 // const OnlyString_1: ExtractStringFromMultiData = 123;//Type 'number' is not assignable to type 'string'.
 
-// ? Others built in conditional types
+// ? Others built in conditional types (Using Utility types)
 
 // Exclude<T, U> - Excludes types from T that are assignable to U
 type RemoveStringFromMultiData = Exclude<string | number | boolean, string>;

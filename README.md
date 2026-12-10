@@ -52,7 +52,7 @@ The numbered lessons run sequentially from `app1.ts` through `app10.ts`. Subsect
     - `14.c.` Conditional type with infer
     - `14.d.` Constraints conditional type
 15. Mapped Types — `src/app7.ts`
-    - `15.a.` Built in Mapped Types
+    - `15.a.` Built in Mapped Types (Utility Types)
     - `15.b.` Custom Mapped types
 16. TypeScript OOP — `src/app8.ts`
     - `16.a.` Constructor

@@ -34,7 +34,7 @@ const user2: ReadonlyUser = {
 
 // user2.name = "Fahim"; //Cannot assign to 'name' because it is a read-only property.
 
-// ? 15.a Built in Mapped Types
+// ? 15.a Built in Mapped Types or Utility types (Builtin Mapped types are called utility types)
 
 interface Person {
   id: number;
