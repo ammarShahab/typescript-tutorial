@@ -89,7 +89,7 @@ const person6: RequiredPerson = {
 };
 
 // ? 15.b Custom Mapped types
-
+// Change all the type to custom type
 interface Product {
   id: number;
   name: string;
